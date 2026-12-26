@@ -1,0 +1,8 @@
+/* Solo disposición, para poder probar. La estética viene después. */
+.fila { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
+.fila > div { flex: 2 1 320px; min-width: 0; }
+.fila > aside { flex: 1 1 200px; }
+textarea { width: 100%; font-family: monospace; }
+pre { white-space: pre-wrap; }
+.terminal { min-height: 8rem; border: 1px solid; padding: .5rem; }
+aside img { max-width: 100%; }

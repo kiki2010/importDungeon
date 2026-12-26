@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ImportDungeon</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
     <!--Encabezado-->
@@ -13,11 +16,22 @@
 
     <!--Contenido (Info Principal)-->
     <main id="contenido">
-        <h1>ImportDungeon</h1>
+    <section class="escena">
+      <img class="fondo" src="img/fondo.png" alt="">
+      <img class="personaje p1" src="img/personaje1.png" alt="">
+      <img class="personaje p2" src="img/personaje2.png" alt="">
+      <img class="personaje p3" src="img/personaje3.png" alt="">
+      <div class="centro">
+        <h1><span class="import">import</span><span class="dungeon">Dungeon</span></h1>
         <p data-texto="descripcion"></p>
-
-        <a id="comenzar" data-texto="COMENZAR"></a>
-    </main>
+        <a id="comenzar" class="boton" data-texto="comenzar"></a>
+      </div>
+    </section>
+    <section class="gracias">
+      <h2 data-texto="gracias"></h2>
+      <p data-texto="agradecimientos"></p>
+    </section>
+  </main>
 
     <!--Pie de página-->
     <footer>

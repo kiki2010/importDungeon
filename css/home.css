@@ -1,0 +1,78 @@
+:root {
+  --noche: #1b1530;
+  --piedra: #332a52;
+  --oro: #ffd23f;
+  --lava: #ff6b5e;
+  --hueso: #fff6e0;
+  --pasto-alto: clamp(90px, 22svh, 220px);
+  --titulo: "Press Start 2P", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--noche); color: var(--hueso); font: 1.15rem/1.5 "Pixelify Sans", monospace; }
+img { image-rendering: pixelated; }
+
+/* Menú */
+#nav { position: relative; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem;
+  padding: .75rem 1rem; background: var(--noche); border-bottom: 4px solid var(--oro); }
+#nav strong { font: .9rem var(--titulo); color: var(--oro); }
+#nav small { margin-right: auto; opacity: .8; }
+#nav a { color: var(--hueso); text-decoration: none; }
+#nav a:hover, #nav summary:hover { color: var(--oro); }
+#nav details { position: relative; }
+#nav summary { cursor: pointer; list-style: none; }
+#nav summary::after { content: " ▼"; font-size: .7em; }
+#nav details[open] summary::after { content: " ▲"; }
+#nav details > div { position: absolute; left: 50%; transform: translateX(-50%); width: 14rem; height: 2rem;
+  padding: .15rem .75rem; white-space: nowrap; background: var(--piedra); border-inline: 4px solid var(--oro); }
+#nav details > div:nth-of-type(1) { top: 2rem; }
+#nav details > div:nth-of-type(2) { top: 4rem; }
+#nav details > div:nth-of-type(3) { top: 6rem; }
+#nav details > div:nth-of-type(4) { top: 8rem; }
+#nav details > div:nth-of-type(5) { top: 10rem; }
+#nav details > div:nth-of-type(6) { top: 12rem; }
+#nav details > div:nth-of-type(7) { top: 14rem; }
+#nav details > div:nth-of-type(8) { top: 16rem; }
+#nav details > div:nth-of-type(9) { top: 18rem; }
+#nav details[open] { z-index: 2; }
+#nav button { font: inherit; color: var(--hueso); background: var(--piedra); border: 3px solid var(--hueso); padding: 0 .5rem; cursor: pointer; }
+
+/* Escena por capas: el z-index define quién va adelante */
+.escena { position: relative; overflow: hidden; isolation: isolate; display: flex; justify-content: center;
+  min-height: max(560px, calc(100svh - 60px)); }
+.fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.pasto { position: absolute; left: 0; right: 0; bottom: 0; height: var(--pasto-alto); z-index: 1;
+  background: url(../img/pasto.png) repeat-x bottom / auto 100%; image-rendering: pixelated; }
+.personaje { position: absolute; bottom: calc(var(--pasto-alto) * .55); height: clamp(110px, 30svh, 320px);
+  width: auto; transform: translateX(-50%); z-index: 2; }
+/* Posiciones en pantallas anchas */
+.p1 { left: 12%; }
+.p2 { left: 80%; bottom: calc(var(--pasto-alto) * .7); }
+.p3 { left: 91%; bottom: calc(var(--pasto-alto) * .35); z-index: 3; }
+
+.centro { position: relative; z-index: 4; align-self: flex-start; text-align: center; padding: 9svh 1rem 0; max-width: 60rem; }
+h1 { font: clamp(1.8rem, 5.5vw, 4.2rem)/1.3 var(--titulo); text-shadow: .08em .08em 0 var(--noche); }
+.import { color: var(--oro); }
+.dungeon { color: var(--lava); }
+.centro p { display: inline-block; margin: 1.25rem 0 1.75rem; padding: .4rem 1rem; background: rgb(27 21 48 / .85); font-size: 1.35rem; }
+.centro p + a { display: table; margin: 0 auto; }
+
+/* Botón con tu asset: esquinas de 16px que no se deforman */
+.boton { font: 1rem var(--titulo); color: var(--noche); text-decoration: none; cursor: pointer; padding: .4rem 1rem;
+  border: 16px solid transparent; border-image: url(../img/boton.png) 16 fill / 16px; }
+.boton:hover { filter: brightness(1.12); }
+.boton:active { transform: translateY(4px); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px dashed var(--oro); outline-offset: 3px; }
+
+.gracias { text-align: center; padding: 3rem 1rem; border-top: 4px solid var(--oro); }
+.gracias h2 { font: 1.1rem/1.6 var(--titulo); color: var(--oro); margin-bottom: 1rem; }
+
+/* Celulares y pantallas verticales: título en dos líneas, personajes juntos abajo */
+@media (max-aspect-ratio: 1/1) {
+  h1 { font-size: clamp(2rem, 10vw, 4.5rem); }
+  h1 span { display: block; }
+  .personaje { height: clamp(100px, 20svh, 300px); max-width: 34vw; object-fit: contain; object-position: bottom; }
+  .p1 { left: 20%; }
+  .p2 { left: 52%; }
+  .p3 { left: 81%; }
+  #nav small { flex: 1; }
+}
