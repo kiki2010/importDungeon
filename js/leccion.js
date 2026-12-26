@@ -2,6 +2,7 @@ const ID = new URLSearchParams(location.search).get("id") || "01";
 const main = document.getElementById("contenido");
 const t = obj => obj[IDIOMA]; // texto en el idioma elegido
 let LECCION = null;
+const cola = (COMENTARIOS[new URLSearchParams(location.search).get("id") || "01"] || []).slice(); // comentarios pendientes
 
 if (!Progreso.desbloqueada(ID)) {
   crear("p", T.bloqueada, main);
@@ -13,16 +14,31 @@ if (!Progreso.desbloqueada(ID)) {
   document.body.appendChild(script);
 }
 
-// Fila = contenido a la izquierda, dato curioso al costado
+// Fila = contenido a la izquierda, un personaje comentando al costado
+
 function fila(dato) {
   const f = crear("section", "", main);
   f.className = "fila";
   const cuerpo = crear("div", "", f);
+  let nota = null;
   if (dato) {
+    nota = { quien: /curioso/i.test(dato.titulo.es) ? "lupo" : "michi", titulo: t(dato.titulo), texto: t(dato.texto) };
+  } else if (cola.length) {
+    const [quien, es, en] = cola.shift();
+    nota = { quien, titulo: t(PERSONAJES[quien].titulo), texto: t({ es, en }) };
+  }
+  if (nota) {
+    const p = PERSONAJES[nota.quien];
     const aside = crear("aside", "", f);
-    if (dato.imagen) crear("img", "", aside).src = dato.imagen;
-    crear("h3", t(dato.titulo), aside);
-    crear("p", t(dato.texto), aside);
+    aside.className = "comentario " + nota.quien;
+    const foto = crear("figure", "", aside);
+    const img = crear("img", "", foto);
+    img.src = p.img;
+    img.alt = "";
+    crear("figcaption", p.nombre, foto);
+    const texto = crear("div", "", aside);
+    crear("h3", nota.titulo, texto);
+    crear("p", nota.texto, texto);
   }
   return cuerpo;
 }
