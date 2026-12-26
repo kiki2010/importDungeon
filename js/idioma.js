@@ -1,0 +1,20 @@
+const TEXTOS = {
+  es: { home: "Inicio", lecciones: "Lecciones", comenzar: "Comenzar",
+    descripcion: "Aprendé Python como una aventura.", gracias: "Agradecimientos",
+    agradecimientos: "Gracias a quienes crearon las actividades y tutoriales.",
+    ejemplo: "Probá el ejemplo", desafio: "Desafío", ejecutar: "Ejecutar", detener: "Detener",
+    revisar: "Revisar", completar: "Completé el desafío", completada: "¡Lección completada!",
+    siguiente: "Siguiente lección", pronto: "Esta lección todavía no está cargada.",
+    bloqueada: "Primero completá la lección anterior.", cargando: "Cargando Python...",
+    detenido: "Ejecución detenida.", respuesta: "Escribí y apretá Enter",
+    bien: "correcta", mal: "revisala", falta: "No pude cargar Python. Revisá tu conexión." },
+  en: { home: "Home", lecciones: "Lessons", comenzar: "Start",
+    descripcion: "Learn Python as an adventure.", gracias: "Acknowledgements",
+    agradecimientos: "Thanks to the people who created the activities and tutorials.",
+    ejemplo: "Try the example", desafio: "Challenge", ejecutar: "Run", detener: "Stop",
+    revisar: "Check", completar: "I finished the challenge", completada: "Lesson completed!",
+    siguiente: "Next lesson", pronto: "This lesson isn't loaded yet.",
+    bloqueada: "Complete the previous lesson first.", cargando: "Loading Python...",
+    detenido: "Execution stopped.", respuesta: "Type and press Enter",
+    bien: "correct", mal: "check it again", falta: "Couldn't load Python. Check your connection." }
+};
